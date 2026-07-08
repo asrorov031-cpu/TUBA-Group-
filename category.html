@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kategoriyalar - TUBA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-color: #050505; 
+    --text-color: #ffffff; 
+    --text-muted: #d0d0d0;
+    --card-bg: rgba(15, 15, 15, 0.75); 
+    --card-border: rgba(255, 191, 56, 0.15);
+    --nav-bg: rgba(8, 8, 8, 0.96); 
+    --input-bg: #121212; 
+    --input-border: #3a2d12; 
+    --primary-gold: #ffbf38;
+    --bg-gradient-overlay: linear-gradient(rgba(5, 5, 5, 0.75), rgba(5, 5, 5, 0.85));
+}
+[data-theme="light"] { 
+    --bg-color: #fdfdfd; 
+    --text-color: #222222; 
+    --text-muted: #555555; 
+    --card-bg: rgba(255, 255, 255, 0.8); 
+    --card-border: rgba(199, 134, 0, 0.15); 
+    --nav-bg: rgba(255, 255, 255, 0.96); 
+    --input-bg: #ffffff; 
+    --input-border: #e0d5c1; 
+    --primary-gold: #c78600; 
+    --bg-gradient-overlay: linear-gradient(rgba(255, 255, 255, 0.9), rgba(254, 251, 243, 0.93)); 
+}
+*{ 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+    font-family:'Poppins',sans-serif; 
+    transition: background 0.3s, color 0.3s, border-color 0.3s; 
+}
+body{ 
+    background: var(--bg-color); 
+    color: var(--text-color); 
+    padding-bottom: 110px; 
+}
+body::before{ 
+    content:''; 
+    position:fixed; 
+    inset:0; 
+    background: var(--bg-gradient-overlay), url('img/ChatGPT Image 6 июл. 2026 г., 19_48_30.png'); 
+    background-size:cover; 
+    z-index:-2; 
+}
+.container{ 
+    width:95%; 
+    margin:auto; 
+}
+.navbar{ 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    padding:25px 0; 
+}
+.logo{ 
+    display:flex; 
+    align-items:center; 
+    gap:15px; 
+    cursor:pointer; 
+}
+.logo img{ 
+    width:65px; 
+    border-radius:30px; 
+}
+.logo h1{ 
+    font-size:38px; 
+    color:var(--primary-gold); 
+    font-weight:700; 
+    text-shadow: 0 0 10px rgba(255, 191, 56, 0.3); 
+}
+.nav-actions { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+.lang-select { 
+    background: var(--input-bg); 
+    color: var(--text-color); 
+    border: 1px solid var(--input-border); 
+    padding: 10px 15px; 
+    border-radius: 14px; 
+    outline: none; 
+    cursor: pointer; 
+    height: 50px; 
+    font-weight: 500; 
+}
+.theme-toggle { 
+    height:50px; 
+    width:50px; 
+    background:var(--input-bg); 
+    border:1px solid var(--input-border); 
+    border-radius:14px; color:var(--primary-gold); 
+    font-size: 20px; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    overflow: hidden;
+    width: 350px;
+    height: 50px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search-box:focus-within {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 10px rgba(255, 191, 56, 0.2);
+}
+.search-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    border: none !important;
+    padding-left: 20px;
+    color: var(--text-color);
+    outline: none;
+    font-size: 14px;
+}
+.search-btn {
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to right, #ffcc66, #c78600);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+.search-btn:hover {
+    opacity: 0.9;
+}
+.search-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+.category-screen-layout { 
+    display: grid; 
+    grid-template-columns: 280px 1fr; 
+    gap: 30px; 
+    margin-top: 20px; 
+}
+.category-sidebar { 
+    background: var(--card-bg); 
+    border: 1px solid var(--card-border); 
+    border-radius: 25px; 
+    padding: 20px; 
+    backdrop-filter: blur(10px); 
+    height: fit-content; 
+}
+.sidebar-menu-item { 
+    padding: 15px 20px; 
+    border-radius: 14px; 
+    color: var(--text-color); 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin-bottom: 8px; 
+    transition: all 0.3s; 
+    font-weight: 500; 
+}
+.sidebar-menu-item:hover, 
+.sidebar-menu-item
+.active-subcat { 
+    background: rgba(255, 191, 56, 0.15); 
+    color: var(--primary-gold); 
+    border-left: 4px solid var(--primary-gold); 
+    padding-left: 24px; 
+    box-shadow: 0 0 15px rgba(255, 191, 56, 0.1); 
+}
+.category-products-wrapper { 
+    background: var(--card-bg); 
+    border: 1px solid var(--card-border); 
+    border-radius: 25px; 
+    padding: 25px; 
+    backdrop-filter: blur(10px); 
+}
+.products{ 
+    display:grid; 
+    grid-template-columns:repeat(2,1fr); 
+    gap:25px; 
+}
+.product{ 
+    background:rgba(0, 0, 0, 0.2); 
+    border-radius:25px; 
+    overflow:hidden; 
+    border:1px solid var(--card-border); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s, border-color 0.4s; 
+}
+.product:hover { 
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(255, 191, 56, 0.6); 
+    box-shadow: 0 15px 30px rgba(255, 191, 56, 0.2); 
+}
+.product img{ 
+    width:100%; 
+    height:200px; 
+    object-fit:cover; 
+}
+.product-content{ 
+    padding:20px; 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+}
+.product-content h3 { 
+    font-size: 18px; 
+    margin-bottom: 10px; 
+}
+.price{ 
+    color:var(--primary-gold); 
+    font-size:22px; 
+    font-weight:600; 
+    margin-bottom:15px; 
+    text-shadow: 0 0 5px rgba(255, 191, 56, 0.1); 
+}
+.action-block { 
+    min-height: 45px; 
+    display: flex; 
+    gap: 8px; 
+}
+.btn-add-cart { 
+    width:100%; 
+    height:45px; 
+    border:none; 
+    border-radius:12px; 
+    background:linear-gradient(to right,#ffcc66,#c78600); 
+    color:white; 
+    font-weight:600; 
+    cursor:pointer; 
+    font-size: 14px; 
+    box-shadow: 0 4px 10px rgba(199, 134, 0, 0.2); 
+    transition: opacity 0.2s; 
+}
+.btn-add-cart:hover { 
+    opacity: 0.9; 
+}
+.uzum-counter-btn { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    background: var(--input-bg); 
+    border: 1px solid var(--primary-gold); 
+    border-radius: 12px; 
+    width: 60%; 
+    height: 45px; 
+    padding: 0 15px; 
+    box-shadow: 0 0 8px rgba(255, 191, 56, 0.1); 
+}
+.uzum-counter-btn button { 
+    background: transparent; 
+    border: none; 
+    color: var(--primary-gold); 
+    font-size: 22px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    width: 25px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+.uzum-counter-btn span { 
+    font-weight: 600; 
+    color: var(--text-color); 
+    font-size: 16px; 
+}
+.btn-go-cart { 
+    width: 40%; 
+    height: 45px; 
+    background: #00c714; 
+    color: white; 
+    border: none; 
+    border-radius: 12px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    font-size: 12px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-decoration: none; 
+    box-shadow: 0 4px 10px rgba(0, 199, 20, 0.2); 
+}
+.bottom-nav { 
+    position:fixed; 
+    bottom:0; 
+    left:0; 
+    width:100%; 
+    height:75px; 
+    background:var(--nav-bg); 
+    border-top:1px solid var(--card-border); 
+    backdrop-filter:blur(25px); 
+    display:flex; 
+    justify-content:space-around; 
+    align-items:center; 
+    z-index: 999; 
+}
+.nav-item { 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    justify-content:center; 
+    color:#888888; 
+    text-decoration:none; 
+    font-size:12px; 
+    position: relative; 
+    width: 20%; 
+    height: 100%; 
+}
+.nav-item svg { 
+    width:26px; 
+    height:26px; 
+    fill:#888888; 
+    margin-bottom:4px; 
+}
+.nav-item.active { 
+    color:var(--primary-gold); 
+    font-weight:600; 
+}
+.nav-item.active svg { 
+    fill:var(--primary-gold); 
+    filter: drop-shadow(0 0 5px rgba(255, 191, 56, 0.4)); 
+}
+.nav-badge { 
+    position: absolute; 
+    top: 4px; 
+    right: 25px; 
+    background: var(--primary-gold); 
+    color: #000; 
+    font-size: 10px; 
+    font-weight: bold; 
+    padding: 1px 6px; 
+    border-radius: 10px; 
+    display: none; 
+}
+@media (
+    max-width: 992px
+    ) {
+    .search-box { 
+        width: 240px; 
+    }
+}
+@media (
+    max-width: 768px
+    ) {
+    .navbar { 
+        flex-direction: column; 
+        gap: 15px; 
+        align-items: flex-start; 
+    }
+    .nav-actions { 
+        width: 100%; 
+        justify-content: space-between; 
+    }
+    .search-box { 
+        flex-grow: 1; 
+        width: auto; 
+    }
+    .category-screen-layout { 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+    }
+    .products { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px; 
+    }
+    .product img { 
+        height: 150px; 
+    }
+    .product-content h3 { 
+        font-size: 15px; 
+    }
+    .price { 
+        font-size: 17px; 
+    }
+    .btn-add-cart, 
+    .btn-go-cart { 
+        font-size: 11px; 
+    }
+}
+@media (
+    max-width: 480px
+    ) {
+    .products { 
+        grid-template-columns: 1fr; 
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <div class="logo" onclick="location.href='index.html'">
+            <img src="img/logo tree.jpg">
+            <div><h1>TUBA</h1><p style="color:var(--text-muted); font-size: 12px; letter-spacing: 2px;">GROUP</p></div>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            <select class="lang-select" id="langSelect" onchange="triggerLanguageChange(this.value)">
+                <option value="uz">UZB</option>
+                <option value="ru">RUS</option>
+            </select>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Mahsulot qidirish...">
+                <button class="search-btn" onclick="loadCategory(currentCategory)" id="searchButton">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-screen-layout">
+        <div class="category-sidebar" id="categorySidebar"></div>
+
+        <div class="category-products-wrapper">
+            <h3 id="categoryTitle" style="margin-bottom:20px; font-size:24px; color:var(--primary-gold)">Barcha mahsulotlar</h3>
+            <div class="products" id="categoryProductsGrid"></div>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span id="navHome">Bosh sahifa</span></a>
+    <a href="category.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4z"/></svg><span id="navCat">Kategoriyalar</span></a>
+    <a href="contact.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg><span id="navContact">Aloqa</span></a>
+    <a href="cart.html" class="nav-item"><span class="nav-badge" id="navCartBadge">0</span><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg><span id="navCart">Savat</span></a>
+    <a href="account.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span id="navCabinet">Kabinet</span></a>
+</div>
+
+<script src="lang.js"></script>
+
+<script>
+const productsDatabase = [
+    { id: 1, nameUz: "iPhone 15 Pro Max", nameRu: "iPhone 15 Pro Max", price: 15999000, category: "phones", img: "iphone.jpg" },
+    { id: 2, nameUz: "MacBook Air M2", nameRu: "MacBook Air M2", price: 13499000, category: "laptops", img: "notbuk.jpg" },
+    { id: 3, nameUz: "AirPods Pro 2", nameRu: "AirPods Pro 2", price: 2499000, category: "headphones", img: "airpods.jpg" },
+    { id: 4, nameUz: "Samsung Galaxy S24 Ultra", nameRu: "Samsung Galaxy S24 Ultra", price: 14199000, category: "phones", img: "s24.jpg" },
+    { id: 5, nameUz: "Apple Watch Ultra 2 Gold Edition", nameRu: "Apple Watch Ultra 2 Gold Edition", price: 9799000, category: "watches", img: "watch.jpg" },
+    { id: 6, nameUz: "Anker GaNPrime 65W Quvvatlagich", nameRu: "Зарядное устройство Anker GaNPrime 65W", price: 550000, category: "chargers", img: "charger.jpg" },
+    { id: 7, nameUz: "Baseus 30000mAh Powerbank 22.5W", nameRu: "Повербанк Baseus 30000mAh 22.5W", price: 480000, category: "powerbanks", img: "powerbank.jpg" },
+    { id: 8, nameUz: "Sony WH-1000XM5 Premium Quloqchin", nameRu: "Беспроводные наушники Sony WH-1000XM5", price: 4200000, category: "headphones", img: "sony.jpg" }
+];
+
+const sidebarTranslations = {
+    uz: {
+        all: "📦 Barchasi",
+        phones: "📱 Telefonlar",
+        laptops: "💻 Noutbuklar",
+        headphones: "🎧 Quloqchinlar",
+        watches: "⌚ Smart soatlar",
+        chargers: "⚡ Quvvatlagichlar",
+        powerbanks: "🔋 Powerbanklar"
+    },
+    ru: {
+        all: "📦 Все товары",
+        phones: "📱 Телефоны",
+        laptops: "💻 Ноутбуки",
+        headphones: "🎧 Наушники",
+        watches: "⌚ Смарт-часы",
+        chargers: "⚡ Зарядные устройства",
+        powerbanks: "🔋 Повербанки"
+    }
+};
+
+let currentCategory = 'all';
+
+function renderSidebar() {
+    const sidebar = document.getElementById('categorySidebar');
+    const lang = localStorage.getItem('selectedLang') || 'uz';
+    const menuData = sidebarTranslations[lang];
+    
+    if(!sidebar) return;
+    sidebar.innerHTML = '';
+    Object.keys(menuData).forEach(key => {
+        const isActive = currentCategory === key ? 'active-subcat' : '';
+        sidebar.innerHTML += `
+            <div class="sidebar-menu-item ${isActive}" id="subcat-${key}" onclick="loadCategory('${key}')">
+                ${menuData[key]} <span>➔</span>
+            </div>
+        `;
+    });
+}
+
+function renderProducts() {
+    loadCategory(currentCategory);
+}
+
+function loadCategory(categoryName) {
+    currentCategory = categoryName;
+    localStorage.setItem('selectedCat', categoryName); 
+    
+    const grid = document.getElementById('categoryProductsGrid');
+    const title = document.getElementById('categoryTitle');
+    const lang = localStorage.getItem('selectedLang') || 'uz';
+    const searchQuery = document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase().trim() : '';
+    
+    document.querySelectorAll('.sidebar-menu-item').forEach(el => el.classList.remove('active-subcat'));
+    const activeEl = document.getElementById(`subcat-${categoryName}`);
+    if(activeEl) activeEl.classList.add('active-subcat');
+    
+    const currentMenuText = sidebarTranslations[lang][categoryName];
+    if(categoryName === 'all') {
+        title.innerText = searchQuery ? (lang === 'uz' ? `"${searchQuery}" bo'yicha natijalar` : `Результаты по "${searchQuery}"`) : (lang === 'uz' ? "Barcha mahsulotlar" : "Все товары");
+    } else {
+        title.innerText = searchQuery ? `${currentMenuText} -> "${searchQuery}"` : currentMenuText;
+    }
+
+    let filtered = productsDatabase.filter(p => {
+        const matchesCategory = (categoryName === 'all' || p.category === categoryName);
+        const name = lang === 'uz' ? p.nameUz.toLowerCase() : p.nameRu.toLowerCase();
+        return matchesCategory && name.includes(searchQuery);
+    });
+
+    let cart = JSON.parse(localStorage.getItem('globalCart')) || [];
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text-muted); font-size: 18px;">
+            ${lang === 'uz' ? 'Qidiruvga mos keladigan mahsulot topilmadi 😕' : 'Ничего не найдено 😕'}
+        </div>`;
+        return;
+    }
+
+    filtered.forEach(p => {
+        const name = lang === 'uz' ? p.nameUz : p.nameRu;
+        const cartItem = cart.find(item => item.id === p.id);
+        let actionHTML = `<button class="btn-add-cart" onclick="addFirstTime(${p.id})">🛒 ${lang === 'uz' ? 'Savatga qo\'shish' : 'В корзину'}</button>`;
+
+        if (cartItem && cartItem.quantity > 0) {
+            actionHTML = `
+                <div class="uzum-counter-btn">
+                    <button onclick="changeQty(${p.id}, -1)">-</button>
+                    <span>${cartItem.quantity}</span>
+                    <button onclick="changeQty(${p.id}, 1)">+</button>
+                </div>
+                <a href="cart.html" class="btn-go-cart">${lang === 'uz' ? 'Savatga o\'tish' : 'В корзину'}</a>
+            `;
+        }
+
+        grid.innerHTML += `
+            <div class="product">
+                <img src="img/${p.img}">
+                <div class="product-content">
+                    <h3>${name}</h3>
+                    <div class="price">${p.price.toLocaleString()} so'm</div>
+                    <div class="action-block" id="action-${p.id}">${actionHTML}</div>
+                </div>
+            </div>`;
+    });
+}
+
+function addFirstTime(id) {
+    let cart = JSON.parse(localStorage.getItem('globalCart')) || [];
+    const prod = productsDatabase.find(p => p.id === id);
+    cart.push({ ...prod, quantity: 1 });
+    localStorage.setItem('globalCart', JSON.stringify(cart));
+    loadCategory(currentCategory);
+    updateNavBadge();
+}
+
+function changeQty(id, change) {
+    let cart = JSON.parse(localStorage.getItem('globalCart')) || [];
+    const item = cart.find(i => i.id === id);
+    if(item) {
+        item.quantity += change;
+        if(item.quantity <= 0) cart = cart.filter(i => i.id !== id);
+    }
+    localStorage.setItem('globalCart', JSON.stringify(cart));
+    loadCategory(currentCategory);
+    updateNavBadge();
+}
+
+function updateNavBadge() {
+    let cart = JSON.parse(localStorage.getItem('globalCart')) || [];
+    const badge = document.getElementById('navCartBadge');
+    if(!badge) return;
+    let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+    if(total > 0) { badge.innerText = total; badge.style.display = 'block'; }
+    else { badge.style.display = 'none'; }
+}
+
+function applyTheme() {
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    const themeBtn = document.querySelector('.theme-toggle');
+    if (currentTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        if(themeBtn) themeBtn.innerHTML = '☀️';
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        if(themeBtn) themeBtn.innerHTML = '🌙';
+    }
+}
+
+function toggleTheme() {
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+        localStorage.setItem('theme', 'dark');
+    } else {
+        localStorage.setItem('theme', 'light');
+    }
+    applyTheme();
+}
+
+
+window.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    updateNavBadge();
+    
+    const searchInput = document.getElementById('searchInput');
+    if(searchInput) {
+        searchInput.addEventListener('input', () => {
+            loadCategory(currentCategory);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                loadCategory(currentCategory);
+            }
+        });
+    }
+    
+    currentCategory = localStorage.getItem('selectedCat') || 'all';
+    renderSidebar();
+    
+    if(typeof initLanguage === "function") {
+        initLanguage();
+    } else {
+        loadCategory(currentCategory);
+    }
+});
+</script>
+</body>
+</html>
